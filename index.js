@@ -1,7 +1,25 @@
 require('dotenv').config()
 
 const { Toolkit } = require('actions-toolkit')
-const { GistBox, MAX_LINES, MAX_LENGTH } = require('gist-box')
+//const { GistBox, MAX_LINES, MAX_LENGTH } = require('gist-box')
+// Remove: const { GistBox, MAX_LINES, MAX_LENGTH } = require('gist-box')
+const { MAX_LINES, MAX_LENGTH } = require('gist-box')
+
+// ...
+
+const gist = await tools.github.gists.get({ gist_id: GIST_ID })
+const filename = Object.keys(gist.data.files || {})[0]
+
+if (!filename) {
+  throw new Error(`Gist ${GIST_ID} has no files`)
+}
+
+await tools.github.gists.update({
+  gist_id: GIST_ID,
+  files: {
+    [filename]: { content }
+  }
+})
 
 const capitalize = str => str.slice(0, 1).toUpperCase() + str.slice(1)
 const truncate = str =>
