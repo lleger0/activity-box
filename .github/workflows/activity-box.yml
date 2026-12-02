@@ -13,7 +13,7 @@ jobs:
       - uses: ./
         env:
           GH_PAT: ${{ secrets.GH_PAT }}
-          #GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          #GITHUB_TOKEN: ${{ secrets.GH_PAT }}
           GH_USERNAME: lleger0
           GIST_ID: d66f5d879c0d1c490dfb188df8fad979
